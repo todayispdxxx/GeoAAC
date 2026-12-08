@@ -1,38 +1,19 @@
-# GeoAAC Homepage
+# GeoAAC project page
 
-The official project homepage for **GeoAAC**, published with GitHub Pages.
+The official GeoAAC project page uses the original visual design and interactive scientific presentation.
 
-## Local preview
+- `index.html`: project narrative, conceptual horizon reader, result explorer, robot experiments and released resources.
+- `assets/main.js`: dataset/backbone/metric selection, animated bars, tooltips, data table, live comparisons and the conceptual median horizon reader.
+- `assets/styles.css`: original visual style and responsive motion, with resource and real-paper-media refinements.
+- `assets/figures/`: manuscript figures. The robot task thumbnails show real experiment frames.
+- `GeoAAC.pdf`: manuscript supplying reported experiment values and figures.
 
-```bash
-python3 -m http.server 8000
-```
+The result explorer preserves the original reported data. The conceptual demo uses illustrative profiles; its positive-growth median and motion floor follow the GeoAAC reader rather than a reliability threshold. It is not an experimental rollout.
 
-Then open <http://localhost:8000>.
+Code: https://github.com/todayispdxxx/GeoAAC-code
+Model checkpoints: linked individually in the page's Resources section.
 
-## Publish
+All development files, dependencies, validation records and screenshots are kept on the Tongji server. `.tools/` is ignored and is not part of the public site.
 
-Push to the `main` branch. The workflow in `.github/workflows/pages.yml` deploys the site automatically. In the repository settings, set **Pages → Source** to **GitHub Actions** if it is not selected already.
-
-## Content and structure
-
-- `index.html`: title and authors, abstract, method, simulation results, real-robot experiments, code/model resources and BibTeX.
-- `assets/styles.css`: responsive styling for desktop and mobile.
-- `assets/main.js`: mobile navigation and citation copying. All scientific content and tables are readable without JavaScript.
-- `assets/figures/`: method and experiment figures extracted from the included manuscript.
-- `GeoAAC.pdf`: manuscript used for the displayed figures and reported results.
-
-Code is released at https://github.com/todayispdxxx/GeoAAC-code.
-The model resource section links to the three published simulation checkpoints on Hugging Face.
-
-## Editing
-
-Update the static tables in `index.html` against Tables I-IV in the manuscript.
-Simulation success rates and real-robot results are manuscript-reported values,
-not new measurements from the website. The page labels the RoboCasa setting
-as RoboCasa, following the release's dataset naming. Cite the arXiv preprint
-unless the paper's publication status is updated.
-
-Before publishing, check desktop/mobile layouts, figure loading, navigation,
-resource links and citation copying. Push a reviewed change to `main` to use
-the existing GitHub Pages workflow.
+Local preview on a development server: `python3 -m http.server 8000`.
+Publish by pushing a reviewed commit to `main`; the existing GitHub Pages workflow deploys automatically.
