@@ -1,184 +1,197 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
-    <meta name="description" content="GeoAAC adapts action horizons from the geometry of Flow Matching denoising trajectories in vision-language-action policies." />
-    <meta property="og:title" content="GeoAAC" />
-    <meta property="og:description" content="Geometry-Based Adaptive Action Chunking from Denoising Trajectories in VLA Policies." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://todayispdxxx.github.io/GeoAAC/" />
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="assets/styles.css" />
-    <script>document.documentElement.classList.add('js');</script>
-    <script src="assets/main.js" defer></script>
-    <title>GeoAAC — Adaptive Action Chunking from Denoising Trajectories</title>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-      <div class="nav-inner">
-        <a class="wordmark" href="#top" aria-label="GeoAAC home">GeoAAC</a>
-        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
-        <nav id="site-nav" aria-label="Primary navigation">
-          <a href="#overview">Overview</a><a href="#motivation">Motivation</a><a href="#insight">Insight</a><a href="#method">Method</a><a href="#experiments">Experiments</a><a href="#robot">Robot</a>
-          <a class="quiet-link" href="GeoAAC.pdf">Paper</a><a class="quiet-link" href="https://github.com/todayispdxxx/GeoAAC">Code ↗</a>
-        </nav>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>GeoAAC: Geometry-Based Adaptive Action Chunking</title>
+  <meta name="description" content="GeoAAC adapts the execution horizon of flow-based vision-language-action policies using the geometry of a single denoising trajectory, without additional training." />
+  <meta property="og:title" content="GeoAAC: Geometry-Based Adaptive Action Chunking" />
+  <meta property="og:description" content="Adaptive action horizons from a single flow-matching generation. Paper, method, results, code and model checkpoints." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://todayispdxxx.github.io/GeoAAC/" />
+  <meta property="og:image" content="https://todayispdxxx.github.io/GeoAAC/assets/figures/method-overview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="citation_title" content="GeoAAC: Geometry-Based Adaptive Action Chunking from Denoising Trajectories in VLA Policies" />
+  <meta name="citation_author" content="Xin Chen" />
+  <meta name="citation_author" content="Sen Chen" />
+  <meta name="citation_author" content="Yujuan Ding" />
+  <meta name="citation_author" content="Jian Liu" />
+  <meta name="citation_author" content="Guoqing Wang" />
+  <meta name="citation_author" content="Wei Ye" />
+  <meta name="citation_author" content="Heng Tao Shen" />
+  <meta name="citation_author" content="Yi Bin" />
+  <meta name="citation_publication_date" content="2026/09/17" />
+  <meta name="citation_pdf_url" content="https://todayispdxxx.github.io/GeoAAC/GeoAAC.pdf" />
+  <link rel="canonical" href="https://todayispdxxx.github.io/GeoAAC/" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261208" />
+  <script src="assets/main.js?v=20261208" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="wordmark" href="#top">Geo<span>AAC</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg></button>
+      <nav id="site-nav" aria-label="Page sections">
+        <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#real-world">Real robot</a><a href="#resources">Resources</a><a href="#citation">BibTeX</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="top" aria-labelledby="paper-title">
+      <p class="publication">arXiv · 2026</p>
+      <h1 id="paper-title"><span class="title-name">GeoAAC:</span> Geometry-Based Adaptive Action Chunking <span class="title-line">from Denoising Trajectories in VLA Policies</span></h1>
+      <p class="authors"><span>Xin Chen<sup>1</sup></span><span>Sen Chen<sup>1</sup></span><span>Yujuan Ding<sup>2</sup></span><span>Jian Liu<sup>1</sup></span><span>Guoqing Wang<sup>3</sup></span><span>Wei Ye<sup>1</sup></span><span>Heng Tao Shen<sup>1</sup></span><span>Yi Bin<sup>1,†</sup></span></p>
+      <div class="affiliations"><span><sup>1</sup> Tongji University</span><span><sup>2</sup> The Hong Kong Polytechnic University</span><span><sup>3</sup> University of Electronic Science and Technology of China</span></div>
+      <p class="author-note">† Corresponding author</p>
+      <div class="paper-links" aria-label="Paper and project resources">
+        <a class="resource-button" href="GeoAAC.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6" /></svg>Paper</a>
+        <a class="resource-button" href="https://arxiv.org/abs/2609.20776" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 4 12 16M18 4 6 20M9 4h9v9" /></svg>arXiv</a>
+        <a class="resource-button" href="https://github.com/todayispdxxx/GeoAAC-code" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16" /></svg>Code</a>
+        <a class="resource-button" href="#resources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 5v9l9 5 9-5V8M12 13v9" /></svg>Models</a>
       </div>
-    </header>
+      <p class="teaser-summary"><strong>Adaptive action horizons from one denoising trajectory.</strong><br />A training-free inference method for flow-based vision-language-action policies.</p>
+      <figure class="teaser-figure">
+        <a class="figure-link" href="assets/figures/method-overview.png" target="_blank" rel="noopener" aria-label="Open the GeoAAC method overview at full resolution"><img src="assets/figures/method-overview.png" width="1360" height="790" alt="GeoAAC reads prefix-wise flow-matching trajectories, builds a geometric profile, and adapts action chunk lengths during reach, grasp, transport and alignment." fetchpriority="high" /></a>
+        <figcaption><strong>GeoAAC adapts when the policy observes again.</strong> Geometry from a single generation determines how much of the predicted action chunk to execute before replanning.</figcaption>
+      </figure>
+    </section>
 
-    <main id="main">
-      <section class="hero" id="top">
-        <div class="hero-copy reveal">
-          <p class="venue">ICRA 2027 Submission</p>
-          <h1>GeoAAC</h1>
-          <p class="subtitle">Geometry-Based Adaptive Action Chunking<br />from Denoising Trajectories in VLA Policies</p>
-          <p class="authors">Xin Chen<sup>1</sup>&ensp; Sen Chen<sup>1</sup>&ensp; Yujuan Ding<sup>2</sup>&ensp; Jian Liu<sup>1</sup>&ensp; Guoqing Wang<sup>3</sup><br />Wei Ye<sup>1</sup>&ensp; Heng Tao Shen<sup>1</sup>&ensp; Yi Bin<sup>1,†</sup></p>
-          <p class="affiliations"><sup>1</sup>Tongji University &nbsp;&nbsp; <sup>2</sup>The Hong Kong Polytechnic University &nbsp;&nbsp; <sup>3</sup>University of Electronic Science and Technology of China<br />† Corresponding author</p>
-          <div class="hero-actions">
-            <a class="button" href="GeoAAC.pdf"><span class="button-icon">▤</span> Paper</a>
-            <a class="button primary" href="https://github.com/todayispdxxx/GeoAAC"><span class="button-icon">⌘</span> Code</a>
-            <a class="button" href="#interactive"><span class="button-icon">▶</span> Demo</a>
-          </div>
-          <p class="hero-summary"><strong>GeoAAC</strong> uses prefix-wise geometry from a single Flow Matching generation to select an adaptive action horizon—without additional training.</p>
-        </div>
+    <section class="section abstract-section" id="abstract" aria-labelledby="abstract-title">
+      <div class="reading-width">
+        <h2 id="abstract-title">Abstract</h2>
+        <p>Action chunking is widely used in vision-language-action policies, but a fixed execution horizon cannot accommodate changing requirements for action continuity, precision, and closed-loop feedback. Short horizons provide frequent observations, while long horizons preserve continuous motion at the cost of extended open-loop execution.</p>
+        <p>We introduce <strong>GeoAAC</strong>, a geometry-based adaptive action chunking method for flow-based VLA policies. The geometry of the denoising trajectory provides process-level information about prediction reliability. GeoAAC aggregates temporally corrected geometric variation across action prefixes, then selects an execution boundary from the cumulative distribution of positive relative growth. The method uses <strong>a single flow-matching generation and requires no additional training</strong>. Experiments with GR00T N1.5 and π<sub>0.5</sub> on LIBERO, LIBERO-Pro, RoboCasa, and real-world manipulation show consistent improvements over fixed horizons and existing adaptive methods.</p>
+      </div>
+    </section>
 
-        <figure class="hero-media reveal">
-          <div class="media-visual robot-scene media-placeholder" data-placeholder="PROJECT VIDEO · COMING SOON" role="img" aria-label="Project video placeholder">
-            <svg viewBox="0 0 1200 600" aria-hidden="true">
-              <defs><linearGradient id="surface" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f8fafc"/><stop offset="1" stop-color="#e8eef2"/></linearGradient></defs>
-              <rect width="1200" height="600" fill="#f5f7f8"/><path d="M0 438h1200v162H0z" fill="url(#surface)"/><path d="M0 438h1200" stroke="#cad5dc"/>
-              <g class="arm" fill="none" stroke="#1d3557" stroke-linecap="round"><path d="M210 430 260 297 405 245 542 331" stroke-width="62"/><path d="M210 430 260 297 405 245 542 331" stroke="#dce4e9" stroke-width="48"/><circle cx="260" cy="297" r="38" fill="#fff" stroke-width="10"/><circle cx="405" cy="245" r="35" fill="#fff" stroke-width="10"/><path d="m541 330 62 48" stroke-width="30"/><path d="m596 369 42-23m-42 23 12 47" stroke-width="12"/></g>
-              <g class="objects"><path d="M700 416v-97h44v97" fill="#dce8e6" stroke="#2a9d8f" stroke-width="5"/><path d="M694 319h56" stroke="#2a9d8f" stroke-width="9"/><circle cx="722" cy="355" r="9" fill="#2a9d8f"/><path d="M820 420c0-95 96-95 96 0" fill="none" stroke="#e9c46a" stroke-width="18"/><path d="M964 418v-128h47v128m-56-128h65" fill="#f2ded9" stroke="#e76f51" stroke-width="5"/></g>
-              <g class="trajectory" fill="none" stroke="#2a9d8f" stroke-width="4" stroke-dasharray="8 9"><path d="M612 367c55-44 111-31 147 0s79 25 115-5"/><circle cx="612" cy="367" r="7" fill="#1d3557" stroke="none"/><circle cx="874" cy="362" r="7" fill="#2a9d8f" stroke="none"/></g>
-              <g fill="#4b5563" font-family="Inter,Arial" font-size="16"><text x="58" y="62">TASK / LABORATORY MANIPULATION</text><text x="936" y="62">ADAPTIVE HORIZON  k = 8</text></g>
-            </svg>
-            <span class="play-button" aria-hidden="true">▶</span>
-          </div>
-          <figcaption>GeoAAC selects shorter horizons for precision and feedback, while preserving longer horizons for continuous motion.</figcaption>
+    <section class="section container" id="method" aria-labelledby="method-title">
+      <h2 id="method-title">Method</h2>
+      <p class="section-lead">The denoising process tells us how reliably each action prefix can be executed.</p>
+      <ol class="method-steps">
+        <li><h3>Read denoising geometry</h3><p>Retain intermediate velocity predictions from one flow-matching generation and measure local geometric variation for every action prefix.</p></li>
+        <li><h3>Build a prefix-wise profile</h3><p>Apply stage-dependent temporal weights and velocity normalization to obtain a horizon-wise geometric profile.</p></li>
+        <li><h3>Select the execution boundary</h3><p>Read the median of cumulative positive relative growth, apply a motion-aware lower bound, and execute the selected prefix.</p></li>
+      </ol>
+      <div class="equations" aria-label="Temporal correction and final execution horizon">
+        <span>Temporal weighting: <strong>w(s) ∝ s(1 − s)<sup>2</sup></strong></span>
+        <span>Execution horizon: <strong>K = max(K<sub>geometry</sub>, K<sub>motion</sub>)</strong></span>
+      </div>
+      <div class="evidence-grid">
+        <figure>
+          <a class="figure-link" href="assets/figures/geometry-correlation.png" target="_blank" rel="noopener" aria-label="Open the geometry and uncertainty correlation plot"><img src="assets/figures/geometry-correlation.png" width="804" height="528" alt="Spearman correlation between prefix-wise denoising geometry and predictive uncertainty remains positive across action prefix lengths." loading="lazy" /></a>
+          <figcaption><strong>A process-level reliability signal.</strong> Prefix-wise denoising geometry is positively correlated with reference predictive uncertainty.</figcaption>
         </figure>
-      </section>
+        <figure>
+          <a class="figure-link" href="assets/figures/temporal-correction.png" target="_blank" rel="noopener" aria-label="Open the temporal correction comparison plot"><img src="assets/figures/temporal-correction.png" width="781" height="510" alt="Temporally corrected geometry has stronger correlation with predictive uncertainty than uncorrected geometry across action prefixes." loading="lazy" /></a>
+          <figcaption><strong>Temporal correction improves the signal.</strong> Weighting denoising stages strengthens the relationship between geometry and uncertainty.</figcaption>
+        </figure>
+      </div>
+    </section>
 
-      <section class="section intro" id="overview">
-        <p class="section-index reveal">01 · Overview</p>
-        <div class="intro-grid reveal"><h2>Action horizons should<br />adapt to the task.</h2><div class="intro-copy"><p>Fixed action horizons cannot accommodate changing requirements for continuity, precision, and closed-loop feedback. GeoAAC constructs a horizon-wise geometric profile from prefix-wise denoising trajectories and selects an execution boundary from its cumulative relative growth.</p><p>The method operates on a single Flow Matching generation, requires no additional training, and consistently improves over fixed-horizon and existing adaptive baselines across LIBERO, LIBERO-Pro, RoboCasa365, and real-world manipulation.</p></div></div>
-        <ol class="contribution-list reveal">
-          <li><span>01</span><div><strong>Process-level reliability</strong><p>Prefix-wise denoising geometry remains positively correlated with predictive uncertainty.</p></div></li>
-          <li><span>02</span><div><strong>Training-free adaptation</strong><p>Temporally corrected geometry yields an execution boundary from one Flow Matching generation.</p></div></li>
-          <li><span>03</span><div><strong>Consistent evaluation</strong><p>Two flow-based VLA policies are evaluated across simulation and real-robot manipulation.</p></div></li>
-        </ol>
-        <div class="statement reveal"><span>Flow geometry</span><i>→</i><span>Reliability</span><i>→</i><span>Action horizon</span></div>
-      </section>
-
-      <section class="section" id="motivation">
-        <header class="section-header reveal"><p class="section-index">02 · Motivation</p><h2>Why Adaptive Action Chunking?</h2><p>Short horizons enable frequent correction but require more policy inference; long horizons preserve continuity at the cost of extended open-loop execution.</p></header>
-        <div class="timeline-comparison reveal">
-          <div class="timeline-row fixed"><div><span class="tag red">Fixed · long</span><h3>Less feedback</h3><p>A stale plan keeps executing after the scene changes.</p></div><div class="timeline"><span style="--w:92%"></span><b class="event e1">observe</b><b class="event e2">failure</b></div></div>
-          <div class="timeline-row short"><div><span class="tag orange">Fixed · short</span><h3>Reduced continuity</h3><p>Frequent replanning can fragment a stable motion.</p></div><div class="timeline segmented"><span></span><span></span><span></span><span></span><span></span><b class="event e1">observe</b><b class="event e3">observe</b></div></div>
-          <div class="timeline-row adaptive"><div><span class="tag teal">GeoAAC</span><h3>Adaptive execution</h3><p>Commit while reliable; observe again when needed.</p></div><div class="timeline adaptive-line"><span></span><span></span><span></span><b class="event e1">observe</b><b class="event e4">adapt</b></div></div>
+    <section class="section results-section" id="results" aria-labelledby="results-title">
+      <div class="container">
+        <h2 id="results-title">Simulation Results</h2>
+        <p class="section-lead">GeoAAC improves action execution across two flow-based policies and three benchmarks.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Simulation success rate summary">
+          <table class="results-table summary-table">
+            <caption>Success rate (%). Values reported in the paper.</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">LIBERO<small>GR00T N1.5</small></th><th scope="col">LIBERO<small>π<sub>0.5</sub></small></th><th scope="col">RoboCasa<small>GR00T N1.5</small></th><th scope="col">LIBERO-Pro<small>π<sub>0.5</sub></small></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Best fixed horizon</th><td>94.7</td><td>97.1</td><td>66.4</td><td>30.9</td></tr>
+              <tr><th scope="row">MS</th><td>94.6</td><td>97.2</td><td>71.1</td><td>35.2</td></tr>
+              <tr><th scope="row">SA</th><td>93.8</td><td>97.1</td><td>68.9</td><td>33.8</td></tr>
+              <tr class="ours"><th scope="row">GeoAAC</th><td><strong>95.5</strong></td><td><strong>98.0</strong></td><td><strong>75.1</strong></td><td><strong>36.2</strong></td></tr>
+            </tbody>
+          </table>
         </div>
-      </section>
+        <p class="table-note">The best fixed horizon is selected separately for each setting. MS denotes multi-sampling-based horizon selection; SA denotes self-attention-based horizon selection.</p>
 
-      <section class="section insight-section" id="insight">
-        <header class="section-header reveal"><p class="section-index">03 · Key insight</p><h2>Flow Matching Reveals Action Reliability</h2><p>Prefix-wise geometric variation remains positively correlated with predictive uncertainty, making denoising geometry a process-level reliability signal.</p></header>
-        <div class="insight-figure reveal">
-          <div class="denoising-panel">
-            <div class="figure-title"><span>Denoising process</span><small>t = 1.0 → 0.0</small></div>
-            <svg viewBox="0 0 530 340" aria-label="Flow Matching denoising trajectory">
-              <g class="grid-lines"><path d="M40 60h450M40 140h450M40 220h450M40 300h450"/><path d="M80 30v290M200 30v290M320 30v290M440 30v290"/></g>
-              <g class="flow-lines"><path d="M55 74C125 255 191 41 271 190s143 39 211 82"/><path d="M55 109c79 114 143-4 219 95s143 1 208 53"/><path d="M55 249c101-44 142-29 221-8s130 0 206 5"/><path d="M55 285c92-39 152-34 221-29s128-5 206-10"/></g>
-              <g class="flow-points"><circle cx="55" cy="74" r="5"/><circle cx="55" cy="109" r="5"/><circle cx="55" cy="249" r="5"/><circle cx="55" cy="285" r="5"/><circle cx="482" cy="272" r="6"/><circle cx="482" cy="257" r="6"/><circle cx="482" cy="246" r="6"/></g>
-              <text x="45" y="334">noise</text><text x="425" y="334">action</text>
-            </svg>
+        <details class="detailed-results">
+          <summary>Detailed results by benchmark</summary>
+          <div class="details-content">
+            <h3>LIBERO</h3>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Detailed LIBERO results"><table class="results-table">
+              <thead><tr><th scope="col">Policy / method</th><th scope="col">Spatial</th><th scope="col">Long</th><th scope="col">Object</th><th scope="col">Goal</th><th scope="col">Avg.</th></tr></thead>
+              <tbody>
+                <tr class="table-group"><th colspan="6" scope="colgroup">GR00T N1.5</th></tr>
+                <tr><th scope="row">Fixed-2</th><td>95.0</td><td>79.0</td><td>93.6</td><td>93.0</td><td>90.2</td></tr>
+                <tr><th scope="row">Fixed-4</th><td>95.8</td><td>82.6</td><td>97.0</td><td>94.4</td><td>92.5</td></tr>
+                <tr><th scope="row">Fixed-8</th><td>95.0</td><td>88.4</td><td>97.4</td><td>97.8</td><td>94.7</td></tr>
+                <tr><th scope="row">Fixed-12</th><td>95.6</td><td>88.2</td><td>97.2</td><td>97.0</td><td>94.5</td></tr>
+                <tr><th scope="row">Fixed-16</th><td>95.0</td><td>88.2</td><td>97.0</td><td>96.0</td><td>94.1</td></tr>
+                <tr><th scope="row">MS</th><td>97.2</td><td>88.0</td><td>96.6</td><td>96.4</td><td>94.6</td></tr>
+                <tr><th scope="row">SA</th><td>96.2</td><td>87.4</td><td>95.8</td><td>95.8</td><td>93.8</td></tr>
+                <tr class="ours"><th scope="row">GeoAAC</th><td>96.4</td><td>89.2</td><td>99.0</td><td>97.2</td><td>95.5</td></tr>
+                <tr class="table-group"><th colspan="6" scope="colgroup">π<sub>0.5</sub></th></tr>
+                <tr><th scope="row">Fixed-5</th><td>98.5</td><td>93.2</td><td>98.8</td><td>98.0</td><td>97.1</td></tr>
+                <tr><th scope="row">MS</th><td>98.8</td><td>94.4</td><td>96.6</td><td>98.8</td><td>97.2</td></tr>
+                <tr><th scope="row">SA</th><td>99.0</td><td>93.2</td><td>98.0</td><td>98.2</td><td>97.1</td></tr>
+                <tr class="ours"><th scope="row">GeoAAC</th><td>98.6</td><td>96.4</td><td>98.6</td><td>98.4</td><td>98.0</td></tr>
+              </tbody>
+            </table></div>
+            <div class="detail-tables">
+              <div><h3>RoboCasa · GR00T N1.5</h3><div class="table-scroll" tabindex="0" role="region" aria-label="RoboCasa average success rates"><table class="results-table compact-table"><thead><tr><th scope="col">Method</th><th scope="col">Avg. (%)</th></tr></thead><tbody><tr><th scope="row">Fixed-2</th><td>30.1</td></tr><tr><th scope="row">Fixed-4</th><td>43.6</td></tr><tr><th scope="row">Fixed-8</th><td>58.7</td></tr><tr><th scope="row">Fixed-12</th><td>66.4</td></tr><tr><th scope="row">Fixed-16</th><td>66.2</td></tr><tr><th scope="row">MS</th><td>71.1</td></tr><tr><th scope="row">SA</th><td>68.9</td></tr><tr class="ours"><th scope="row">GeoAAC</th><td>75.1</td></tr></tbody></table></div></div>
+              <div><h3>LIBERO-Pro · π<sub>0.5</sub></h3><div class="table-scroll" tabindex="0" role="region" aria-label="LIBERO-Pro position perturbation results"><table class="results-table compact-table"><thead><tr><th scope="col">Method</th><th scope="col">Shift-0.2</th><th scope="col">Shift-0.3</th><th scope="col">Shift-0.4</th><th scope="col">Avg.</th></tr></thead><tbody><tr><th scope="row">Fixed-5</th><td>53.2</td><td>29.9</td><td>9.5</td><td>30.9</td></tr><tr><th scope="row">MS</th><td>57.4</td><td>35.5</td><td>12.8</td><td>35.2</td></tr><tr><th scope="row">SA</th><td>57.5</td><td>34.3</td><td>9.5</td><td>33.8</td></tr><tr class="ours"><th scope="row">GeoAAC</th><td>58.5</td><td>37.6</td><td>12.4</td><td>36.2</td></tr></tbody></table></div></div>
+            </div>
+            <p class="table-note">Per-task RoboCasa results and complete evaluation protocols are available in the <a href="GeoAAC.pdf" target="_blank" rel="noopener">paper</a>.</p>
           </div>
-          <div class="geometry-panel">
-            <div class="figure-title"><span>Geometry evolution</span><small>prefix-wise variation</small></div>
-            <div class="geometry-case stable"><div class="mini-chart"><svg viewBox="0 0 320 100" aria-hidden="true"><path class="axis" d="M10 86h300"/><path class="curve" d="M10 20c35 4 38 42 72 47s60 10 92 8 62 3 136 2"/></svg></div><div><span class="tag teal">Stable</span><h3>Reliable prefix</h3><p>Smooth convergence · low variation</p></div></div>
-            <div class="geometry-case unstable"><div class="mini-chart"><svg viewBox="0 0 320 100" aria-hidden="true"><path class="axis" d="M10 86h300"/><path class="curve" d="M10 31c29 57 59-29 92 34s55-48 87 1 59-23 121-2"/></svg></div><div><span class="tag orange">Unstable</span><h3>Uncertain prefix</h3><p>Persistent change · high variation</p></div></div>
-          </div>
-        </div>
-      </section>
+        </details>
 
-      <section class="section interactive-section" id="interactive">
-        <header class="section-header reveal"><p class="section-index">04 · Conceptual demo</p><h2>Explore How GeoAAC Selects Action Horizons</h2><p>This illustration explains the decision logic; it is not a reproduction of reported experimental measurements.</p></header>
-        <div class="demo-shell reveal">
-          <div class="demo-scene">
-            <div class="demo-topline"><span>SIMULATION VIEW</span><span id="frame-label">EXECUTE 8 STEPS</span></div>
-            <svg viewBox="0 0 640 440" aria-label="Interactive robot trajectory preview">
-              <rect width="640" height="440" fill="#f4f6f7"/><path d="M0 335h640v105H0z" fill="#e4eaed"/>
-              <g fill="none" stroke-linecap="round"><path d="M90 340 135 220 255 182 350 256" stroke="#1d3557" stroke-width="46"/><path d="M90 340 135 220 255 182 350 256" stroke="#dce4e9" stroke-width="34"/><circle cx="135" cy="220" r="25" fill="#fff" stroke="#1d3557" stroke-width="7"/><circle cx="255" cy="182" r="23" fill="#fff" stroke="#1d3557" stroke-width="7"/><path d="m350 256 42 30m-4-5 26-16m-26 16 5 31" stroke="#1d3557" stroke-width="9"/></g>
-              <path id="robot-trajectory-base" d="M400 283c42-83 82-86 115-39s65 41 90-20" fill="none" stroke="#b9c4cb" stroke-width="5" stroke-dasharray="6 7"/>
-              <path id="robot-trajectory" d="M400 283c42-83 82-86 115-39s65 41 90-20" pathLength="100" fill="none" stroke="#2a9d8f" stroke-width="6" stroke-linecap="round"/>
-              <circle id="trajectory-point" cx="515" cy="244" r="9" fill="#2a9d8f" stroke="#fff" stroke-width="4"/>
-              <path d="M535 335v-99h44v99" fill="#fff" stroke="#e76f51" stroke-width="4"/><path d="M527 236h60" stroke="#e76f51" stroke-width="7"/>
-            </svg>
-          </div>
-          <div class="demo-controls">
-            <div class="control-heading"><span>Action prefix</span><output id="horizon-output" for="horizon">k = 8</output></div>
-            <input id="horizon" type="range" min="2" max="16" value="8" step="1" aria-label="Action horizon" />
-            <div class="range-labels"><span>2 · replan</span><span>16 · execute</span></div>
-            <div class="metric-row"><div><small>Prefix length</small><strong id="prefix-value">8</strong><span>steps</span></div><div><small>Geometry score</small><strong id="geometry-value">0.39</strong><span>variation</span></div><div><small>Reliability</small><strong id="reliability-value" class="reliable">High</strong><span id="decision-value">commit</span></div></div>
-            <div class="geometry-chart"><div class="chart-label"><span>ILLUSTRATIVE GEOMETRIC VARIATION</span><span>conceptual boundary</span></div><svg viewBox="0 0 560 190" preserveAspectRatio="none" aria-hidden="true"><g class="chart-grid"><path d="M25 35h510M25 90h510M25 145h510"/></g><path class="threshold" d="M25 75h510"/><path class="area" d="M25 151 58 138 92 124 126 109 160 83 194 65 228 78 262 92 296 104 330 113 364 119 398 126 432 130 466 132 500 135 535 137V165H25Z"/><path class="score-curve" d="M25 151 58 138 92 124 126 109 160 83 194 65 228 78 262 92 296 104 330 113 364 119 398 126 432 130 466 132 500 135 535 137" pathLength="100"/><line id="chart-cursor" x1="244" y1="22" x2="244" y2="165"/><circle id="chart-point" cx="244" cy="87" r="7"/></svg></div>
-            <div class="logic-strip"><span>Flow Matching geometry</span><i>→</i><span>Reliability estimation</span><i>→</i><strong>k = <b id="logic-k">8</b></strong></div>
-          </div>
-        </div>
-      </section>
+        <figure class="phase-figure">
+          <a class="figure-link" href="assets/figures/action-horizons.png" target="_blank" rel="noopener" aria-label="Open the action primitive horizon comparison"><img src="assets/figures/action-horizons.png" width="891" height="405" alt="Selected execution horizons vary across reach, transport, align, place or release, push or pull, and turn actions; the fixed-8 baseline is shown as a dashed line." loading="lazy" /></a>
+          <figcaption><strong>Different actions call for different horizons.</strong> GeoAAC selects longer horizons for continuous motion and shorter horizons for precision-sensitive alignment and placement.</figcaption>
+        </figure>
+      </div>
+    </section>
 
-      <section class="section" id="method">
-        <header class="section-header reveal"><p class="section-index">05 · Method</p><h2>How GeoAAC Works</h2><p>A lightweight inference-time procedure turns denoising geometry into an adaptive execution decision.</p></header>
-        <div class="method-flow reveal">
-          <div class="method-step"><span>01</span><svg viewBox="0 0 100 70" aria-hidden="true"><rect x="18" y="15" width="64" height="40"/><path d="m29 45 14-14 11 9 15-18"/></svg><h3>Flow-based VLA</h3><p>Predict an action chunk conditioned on visual-language context.</p></div><i>→</i>
-          <div class="method-step"><span>02</span><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M10 52c20-40 29 16 48-19s22 17 32-11M10 42c19-22 34 5 49-12s21 2 31-5"/></svg><h3>Denoising trajectory</h3><p>Retain intermediate actions along the Flow Matching path.</p></div><i>→</i>
-          <div class="method-step"><span>03</span><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M12 54h76M19 47l15-17 12 8 18-22 19 15"/><circle cx="19" cy="47" r="3"/><circle cx="46" cy="38" r="3"/><circle cx="83" cy="31" r="3"/></svg><h3>Prefix geometry</h3><p>Measure variation for every candidate action prefix.</p></div><i>→</i>
-          <div class="method-step"><span>04</span><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M13 47c17-30 26 18 41-10s24 10 34-17M13 53c25-8 48-7 75-13"/></svg><h3>Temporal correction</h3><p>Correct stage-wise differences across the denoising process.</p></div><i>→</i>
-          <div class="method-step selected"><span>05</span><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M12 35h76M27 22v26M57 22v26M77 22v26"/><circle cx="57" cy="35" r="8"/></svg><h3>Adaptive horizon</h3><p>Select the median boundary of cumulative positive geometric growth.</p></div>
+    <section class="section container" id="real-world" aria-labelledby="real-world-title">
+      <h2 id="real-world-title">Real-World Manipulation</h2>
+      <p class="section-lead">The same policy checkpoint, with an adaptive execution horizon.</p>
+      <div class="real-world-grid">
+        <figure><a class="figure-link" href="assets/figures/real-world-tasks.png" target="_blank" rel="noopener" aria-label="Open real-robot task sequences"><img src="assets/figures/real-world-tasks.png" width="1040" height="1008" alt="Real experiment frames compare GeoAAC and Fixed-50 on alcohol-lamp extinguishing, rubber-tube disconnection, and test-tube uncapping." loading="lazy" /></a><figcaption>Task sequences from the paper compare GeoAAC with Fixed-50 on three manipulation tasks.</figcaption></figure>
+        <div class="real-world-copy">
+          <h3>Closed-loop feedback when it matters</h3>
+          <p>Experiments use two PiperX arms and three Intel RealSense D435i cameras, with one third-person and two wrist-mounted views. The robot runs at 50 Hz.</p>
+          <p>Each method is evaluated over 30 trials per task. GeoAAC and Fixed-50 share the same policy and training data, differing in the action execution horizon.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Real-world success rates"><table class="results-table robot-table"><caption>Success rate (%)</caption><thead><tr><th scope="col">Task</th><th scope="col">Fixed-50</th><th scope="col">GeoAAC</th></tr></thead><tbody><tr><th scope="row">Extinguish the alcohol lamp</th><td>16.7</td><td><strong>36.7</strong></td></tr><tr><th scope="row">Disconnect the rubber tube</th><td>76.7</td><td><strong>100.0</strong></td></tr><tr><th scope="row">Uncap the test tube</th><td>66.7</td><td><strong>86.7</strong></td></tr><tr class="ours"><th scope="row">Average</th><td>53.3</td><td><strong>74.4</strong></td></tr></tbody></table></div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section experiments-section" id="experiments">
-        <header class="section-header reveal"><p class="section-index">06 · Experiments</p><h2>Experimental Results</h2><p>GeoAAC is evaluated with GR00T N1.5 and π0.5 on three simulation benchmarks and three real-world manipulation tasks.</p></header>
-        <div class="results-shell reveal">
-          <div class="results-toolbar">
-            <div class="result-control"><span>Dataset</span><div class="segmented-control" id="dataset-control" aria-label="Select evaluation dataset"><button class="active" type="button" data-dataset="libero" aria-pressed="true">LIBERO</button><button type="button" data-dataset="robocasa" aria-pressed="false">RoboCasa365</button><button type="button" data-dataset="libero-pro" aria-pressed="false">LIBERO-Pro</button></div></div>
-            <div class="result-control"><span>Backbone</span><div class="segmented-control" id="model-control" aria-label="Select policy backbone"></div></div>
-            <label class="metric-control" for="result-metric"><span>Metric</span><select id="result-metric" aria-label="Select reported metric"></select></label>
-            <small class="preview-badge">Reported paper values</small>
-          </div>
-          <div class="results-key" aria-label="Method family legend"><span><i class="key-fixed"></i>Fixed horizon</span><span><i class="key-ms"></i>MS baseline</span><span><i class="key-sa"></i>SA baseline</span><span><i class="key-geoaac"></i>GeoAAC</span></div>
-          <div class="result-profile" id="bar-chart" aria-label="Interactive reported success-rate comparison">
-            <div class="result-chart-head"><strong id="result-chart-title">LIBERO · GR00T N1.5 · Average</strong><span>Success rate (%) · Hover or focus a row for details</span></div>
-            <div class="result-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div>
-            <div class="result-bars" id="result-bars" role="list"></div>
-            <div class="result-tooltip" id="result-tooltip" role="tooltip" aria-hidden="true"><strong id="result-tooltip-title">GeoAAC</strong><span id="result-tooltip-metric">Average success rate · 95.5%</span><small id="result-tooltip-context">LIBERO · GR00T N1.5</small></div>
-          </div>
-          <p class="sr-only" id="result-status" aria-live="polite"></p>
-          <details class="result-table"><summary>View full reported table</summary><div class="result-table-scroll"><table id="result-table"></table></div></details>
+    <section class="section resources-section" id="resources" aria-labelledby="resources-title">
+      <div class="container">
+        <h2 id="resources-title">Code &amp; Models</h2>
+        <p class="section-lead">Use GeoAAC with frozen policy checkpoints. No additional training is required.</p>
+        <div class="code-resource"><div><h3>GeoAAC implementation</h3><p>Core algorithm, GR00T and π<sub>0.5</sub> integrations, configuration and runnable examples.</p></div><a class="resource-button" href="https://github.com/todayispdxxx/GeoAAC-code" target="_blank" rel="noopener">View code on GitHub</a></div>
+        <div class="model-links">
+          <a href="https://huggingface.co/jasminemo/GeoAAC-GR00T-N1.5-LIBERO" target="_blank" rel="noopener"><span class="model-type">GR00T N1.5</span><strong>LIBERO</strong><span>Checkpoint on Hugging Face</span></a>
+          <a href="https://huggingface.co/jasminemo/GeoAAC-GR00T-N1.5-RoboCasa" target="_blank" rel="noopener"><span class="model-type">GR00T N1.5</span><strong>RoboCasa</strong><span>Checkpoint on Hugging Face</span></a>
+          <a href="https://huggingface.co/jasminemo/GeoAAC-pi05-LIBERO" target="_blank" rel="noopener"><span class="model-type">π<sub>0.5</sub></span><strong>LIBERO / LIBERO-Pro</strong><span>Checkpoint on Hugging Face</span></a>
         </div>
-      </section>
+        <p class="resource-note">Model cards include provenance, normalization assets, file hashes and applicable licenses. Setup and usage instructions are in the <a href="https://github.com/todayispdxxx/GeoAAC-code#use-with-a-policy" target="_blank" rel="noopener">code repository</a>.</p>
+      </div>
+    </section>
 
-      <section class="section" id="robot">
-        <header class="section-header reveal"><p class="section-index">07 · Real robot</p><h2>Real-world Deployment</h2><p>Across three tasks, GeoAAC raises average success from 53.3% with Fixed-50 to 74.4% using the same policy checkpoint.</p></header>
-        <div class="robot-setup reveal"><div class="setup-illustration"><svg viewBox="0 0 640 360" role="img" aria-label="Simplified dual-arm robot hardware setup"><rect width="640" height="360" fill="#f1f4f5"/><path d="M0 277h640v83H0" fill="#dce4e8"/><g fill="none" stroke-linecap="round"><path d="M145 281 181 188 277 144 373 202" stroke="#1d3557" stroke-width="47"/><path d="M145 281 181 188 277 144 373 202" stroke="#fff" stroke-width="34"/><circle cx="181" cy="188" r="25" fill="#fff" stroke="#1d3557" stroke-width="7"/><circle cx="277" cy="144" r="24" fill="#fff" stroke="#1d3557" stroke-width="7"/><path d="m373 202 48 38m-6-4 28-18m-28 18 8 32" stroke="#1d3557" stroke-width="9"/></g><rect x="465" y="218" width="46" height="59" fill="#dce8e6" stroke="#2a9d8f" stroke-width="4"/></svg></div><div><span class="tag teal">Hardware</span><h3>Dual-arm PiperX platform</h3><p>Two PiperX arms and three Intel RealSense D435i cameras provide one third-person and two wrist-mounted views. The Qwen3-VL-2B-Instruct-based policy predicts 50-step chunks and controls the robot at 50 Hz.</p><dl><div><dt>Training data</dt><dd>50 demonstrations / task</dd></div><div><dt>Evaluation</dt><dd>30 trials / method / task</dd></div><div><dt>Total trials</dt><dd>180</dd></div></dl></div></div>
-        <div class="task-gallery reveal">
-          <article class="task"><div class="task-thumb task-lamp media-placeholder" data-placeholder="TASK VIDEO · 01" role="img" aria-label="Video placeholder for extinguishing an alcohol lamp"><svg viewBox="0 0 400 250" aria-hidden="true"><path d="M0 195h400"/><path d="M165 193v-93h44v93m-52-93h60"/><circle cx="187" cy="138" r="10"/><path d="M43 191 76 110l95 20"/><circle cx="76" cy="110" r="21"/></svg><span class="play-small" aria-hidden="true">▶</span></div><p><span>01</span>Extinguish the Alcohol Lamp</p><small class="task-result">Fixed-50 <b>16.7%</b><i>→</i> GeoAAC <strong>36.7%</strong></small></article>
-          <article class="task"><div class="task-thumb task-tube media-placeholder" data-placeholder="TASK VIDEO · 02" role="img" aria-label="Video placeholder for disconnecting a rubber tube"><svg viewBox="0 0 400 250" aria-hidden="true"><path d="M0 195h400"/><path d="M135 155c44-91 91 68 140-29"/><path d="M43 191 76 110l95 20"/><circle cx="76" cy="110" r="21"/></svg><span class="play-small" aria-hidden="true">▶</span></div><p><span>02</span>Disconnect the Rubber Tube</p><small class="task-result">Fixed-50 <b>76.7%</b><i>→</i> GeoAAC <strong>100.0%</strong></small></article>
-          <article class="task"><div class="task-thumb task-vial media-placeholder" data-placeholder="TASK VIDEO · 03" role="img" aria-label="Video placeholder for uncapping a test tube"><svg viewBox="0 0 400 250" aria-hidden="true"><path d="M0 195h400"/><path d="M181 193v-91h39v91m-46-91h53m-48-18h43v18"/><path d="M43 191 76 110l95 20"/><circle cx="76" cy="110" r="21"/></svg><span class="play-small" aria-hidden="true">▶</span></div><p><span>03</span>Uncap the Test Tube</p><small class="task-result">Fixed-50 <b>66.7%</b><i>→</i> GeoAAC <strong>86.7%</strong></small></article>
-        </div>
-      </section>
-
-      <section class="final-section" id="paper">
-        <div class="final-inner reveal"><p class="section-index">GeoAAC · ICRA 2027 Submission</p><h2>Observe when needed.<br />Act while reliable.</h2><p class="final-quote">GeoAAC converts prefix-wise denoising geometry from one Flow Matching generation into an adaptive execution boundary, without additional training.</p><div class="final-links"><a href="GeoAAC.pdf">Paper <span>PDF ↗</span></a><a href="https://github.com/todayispdxxx/GeoAAC">Code <span>GitHub ↗</span></a><button id="bibtex-button" type="button">BibTeX <span>Copy citation</span></button></div>
-          <pre id="bibtex" hidden>@inproceedings{geoaac2027,
-  title   = {GeoAAC: Geometry-Based Adaptive Action Chunking from Denoising Trajectories in VLA Policies},
-  author  = {Xin Chen and Sen Chen and Yujuan Ding and Jian Liu and Guoqing Wang and Wei Ye and Heng Tao Shen and Yi Bin},
-  booktitle = {IEEE International Conference on Robotics and Automation},
-  year    = {2027}
-}</pre>
-        </div>
-      </section>
-    </main>
-    <footer><a class="wordmark" href="#top">GeoAAC</a><p>Adaptive Action Chunking from Denoising Trajectories</p><p>© <span id="year"></span> GeoAAC</p></footer>
-  </body>
+    <section class="section container citation-section" id="citation" aria-labelledby="citation-title">
+      <div class="citation-heading"><h2 id="citation-title">BibTeX</h2><button class="copy-button" type="button" id="copy-bibtex" aria-label="Copy the GeoAAC BibTeX citation">Copy citation</button></div>
+      <pre id="bibtex"><code>@misc{chen2026geoaac,
+  title={GeoAAC: Geometry-Based Adaptive Action Chunking
+         from Denoising Trajectories in VLA Policies},
+  author={Xin Chen and Sen Chen and Yujuan Ding and Jian Liu
+          and Guoqing Wang and Wei Ye and Heng Tao Shen and Yi Bin},
+  year={2026},
+  eprint={2609.20776},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2609.20776}
+}</code></pre>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer class="site-footer"><p>GeoAAC · 2026</p><a href="https://github.com/todayispdxxx/GeoAAC" target="_blank" rel="noopener">Project page source</a></footer>
+</body>
 </html>
